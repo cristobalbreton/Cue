@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cue. — Música electrónica. En serio.</title>
+<meta name="description" content="Cue. La plataforma para DJs, Productores y Selectores.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#0c0b09;--paper:#f0ebe0;--paper2:#e6dfd1;--paper3:#d8d0c0;
+  --red:#bf2d24;--yellow:#eec93a;--blue:#152f7a;--orange:#d95c1a;
+  --muted:#7a6e5e;--serif:'Cormorant Garamond',serif;--mono:'Space Mono',monospace;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;border-bottom:1.5px solid var(--ink);background:rgba(240,235,224,0.92);backdrop-filter:blur(10px);}
+.logo{font-family:var(--serif);font-size:1.6rem;font-weight:700;font-style:italic;letter-spacing:0.06em;color:var(--ink);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-family:var(--mono);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;}
+.nav-links a:hover{color:var(--ink);}
+.nav-btn{font-family:var(--mono);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:none;padding:0.55rem 1.1rem;cursor:pointer;transition:background 0.2s;}
+.nav-btn:hover{background:var(--red);}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:55% 45%;min-height:100vh;border-bottom:1.5px solid var(--ink);padding-top:56px;}
+.hero-l{padding:4rem 2.5rem 3rem;border-right:1.5px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;background:var(--ink);position:relative;overflow:hidden;}
+.hero-r{display:flex;flex-direction:column;justify-content:space-between;padding:4rem 2.5rem 3rem;}
+.art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.hero-tag{font-family:var(--mono);font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(240,235,224,0.35);position:relative;z-index:2;}
+.hero-h1{font-size:clamp(5rem,9vw,10rem);font-weight:700;font-style:italic;line-height:0.85;letter-spacing:-0.04em;color:var(--yellow);position:relative;z-index:2;}
+.hero-h1 small{display:block;font-style:normal;font-weight:300;font-size:0.22em;letter-spacing:0.35em;color:rgba(240,235,224,0.35);margin-bottom:0.5em;text-transform:uppercase;}
+.hero-sub{font-family:var(--mono);font-size:10px;line-height:1.9;color:rgba(240,235,224,0.4);max-width:260px;position:relative;z-index:2;}
+
+/* ROLE SELECTOR */
+.hero-pitch{font-size:clamp(1.6rem,2.5vw,2.4rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;color:var(--ink);margin-bottom:1.5rem;}
+.hero-pitch em{font-style:italic;font-weight:300;color:var(--muted);}
+.roles-label{font-family:var(--mono);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.75rem;}
+.roles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--ink);}
+.role-card{padding:1rem 0.75rem;cursor:pointer;border-right:1.5px solid var(--ink);transition:all 0.2s;position:relative;}
+.role-card:last-child{border-right:none;}
+.role-card.active{background:var(--ink);}
+.role-card:not(.active):hover{background:var(--paper2);}
+.role-card-name{font-size:0.95rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.2rem;}
+.role-card.active .role-card-name{color:var(--yellow);}
+.role-card-desc{font-family:var(--mono);font-size:8px;color:var(--muted);line-height:1.6;}
+.role-card.active .role-card-desc{color:rgba(240,235,224,0.4);}
+.role-check{position:absolute;top:0.6rem;right:0.6rem;width:14px;height:14px;border:1.5px solid var(--paper3);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.role-card.active .role-check{background:var(--yellow);border-color:var(--yellow);}
+.role-check-dot{width:6px;height:6px;border-radius:50%;background:var(--ink);display:none;}
+.role-card.active .role-check-dot{display:block;}
+
+.role-detail{margin-top:1.25rem;min-height:60px;padding:1rem;background:var(--paper2);border-left:2px solid var(--ink);}
+.role-detail-text{font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.8;display:none;}
+.role-detail-text.active{display:block;}
+
+.multi-hint{font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:0.08em;margin-top:0.75rem;opacity:0.7;}
+
+.hero-form{margin-top:auto;padding-top:2rem;border-top:1px solid var(--paper3);}
+.form-label{font-family:var(--mono);font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;}
+.form-row{display:flex;}
+.form-row input{flex:1;background:var(--paper2);border:1.5px solid var(--ink);border-right:none;color:var(--ink);font-family:var(--mono);font-size:10px;padding:0.75rem 1rem;outline:none;}
+.form-row input::placeholder{color:var(--muted);}
+.form-row input:focus{border-color:var(--red);}
+.form-row button{background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);font-family:var(--mono);font-size:9px;letter-spacing:0.15em;text-transform:uppercase;padding:0.75rem 1.1rem;cursor:pointer;white-space:nowrap;transition:all 0.2s;}
+.form-row button:hover{background:var(--red);border-color:var(--red);}
+
+/* TICKER */
+.ticker{overflow:hidden;white-space:nowrap;padding:0.65rem 0;background:var(--yellow);border-bottom:1.5px solid var(--ink);}
+.ticker-t{display:inline-flex;animation:tick 28s linear infinite;}
+.t-item{font-family:var(--mono);font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);padding:0 2rem;font-weight:700;}
+.t-item::after{content:'◆';margin-left:2rem;font-size:7px;}
+
+/* DOS MUNDOS */
+.worlds{border-bottom:1.5px solid var(--ink);}
+.worlds-header{padding:3rem 2.5rem 2rem;border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;justify-content:space-between;}
+.worlds-title{font-size:clamp(2.5rem,4vw,4rem);font-weight:700;font-style:italic;letter-spacing:-0.04em;line-height:0.9;}
+.worlds-sub{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:0.1em;line-height:1.7;text-align:right;max-width:220px;}
+.worlds-grid{display:grid;grid-template-columns:1fr 1fr 1fr;}
+.world{padding:2.5rem 2rem;position:relative;overflow:hidden;}
+.world-dj{border-right:1.5px solid var(--ink);background:var(--ink);}
+.world-prod{border-right:1.5px solid var(--ink);}
+.world-sel{background:var(--blue);}
+.world-tag{font-family:var(--mono);font-size:9px;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:1.5rem;}
+.world-dj .world-tag{color:var(--yellow);}
+.world-prod .world-tag{color:var(--red);}
+.world-sel .world-tag{color:rgba(240,235,224,0.4);}
+.world-name{font-size:clamp(2rem,3vw,3.5rem);font-weight:700;font-style:italic;line-height:0.9;letter-spacing:-0.04em;margin-bottom:1.75rem;}
+.world-dj .world-name{color:var(--paper);}
+.world-prod .world-name{color:var(--ink);}
+.world-sel .world-name{color:var(--yellow);}
+.world-services{display:flex;flex-direction:column;}
+.ws{padding:0.85rem 0;border-top:1px solid;}
+.world-dj .ws{border-color:rgba(240,235,224,0.1);}
+.world-prod .ws{border-color:var(--paper3);}
+.world-sel .ws{border-color:rgba(240,235,224,0.1);}
+.ws:last-child{border-bottom:1px solid;}
+.world-dj .ws:last-child{border-color:rgba(240,235,224,0.1);}
+.world-prod .ws:last-child{border-color:var(--paper3);}
+.world-sel .ws:last-child{border-color:rgba(240,235,224,0.1);}
+.ws-inner{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;}
+.ws-name{font-size:0.95rem;font-weight:700;letter-spacing:-0.02em;}
+.world-dj .ws-name{color:var(--paper);}
+.world-prod .ws-name{color:var(--ink);}
+.world-sel .ws-name{color:var(--paper);}
+.ws-tag{font-family:var(--mono);font-size:7px;letter-spacing:0.1em;text-transform:uppercase;padding:0.25rem 0.5rem;border:1px solid;white-space:nowrap;}
+.world-dj .ws-tag{color:var(--yellow);border-color:rgba(238,201,58,0.3);}
+.world-prod .ws-tag{color:var(--red);border-color:rgba(191,45,36,0.3);}
+.world-sel .ws-tag{color:rgba(240,235,224,0.5);border-color:rgba(240,235,224,0.15);}
+
+/* FREQ */
+.freq-section{border-bottom:1.5px solid var(--ink);}
+.freq-header{padding:3rem 2.5rem 2rem;border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;justify-content:space-between;}
+.freq-title{font-size:clamp(2.5rem,4vw,4rem);font-weight:700;font-style:italic;letter-spacing:-0.04em;line-height:0.9;}
+.freq-sub{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:0.1em;max-width:200px;text-align:right;line-height:1.7;}
+.eq-band{background:var(--yellow);border-bottom:1.5px solid var(--ink);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;}
+.eq-formula{font-size:clamp(1rem,1.6vw,1.5rem);font-weight:700;font-style:italic;letter-spacing:-0.03em;color:var(--ink);}
+.eq-formula span{font-weight:300;font-style:normal;color:rgba(12,11,9,0.4);margin:0 0.4rem;}
+.eq-desc{font-family:var(--mono);font-size:9px;color:rgba(12,11,9,0.6);max-width:280px;line-height:1.8;}
+
+.freq-grid{display:grid;grid-template-columns:1fr 1fr;}
+.freq-dj{padding:3rem 2.5rem;border-right:1.5px solid var(--ink);background:var(--ink);}
+.freq-client{padding:3rem 2.5rem;}
+.freq-role-tag{font-family:var(--mono);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--yellow);margin-bottom:2rem;}
+.freq-role-tag-c{font-family:var(--mono);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--red);margin-bottom:2rem;}
+
+.dj-levels{display:flex;flex-direction:column;}
+.dj-lvl{display:grid;grid-template-columns:90px 1fr 100px;align-items:center;gap:1.25rem;padding:1rem 0;border-bottom:1px solid rgba(240,235,224,0.08);}
+.dj-lvl:last-child{border-bottom:none;}
+.dj-lvl-name{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(240,235,224,0.35);}
+.dj-lvl-bar{height:2px;background:rgba(240,235,224,0.08);position:relative;}
+.dj-lvl-fill{position:absolute;left:0;top:0;bottom:0;background:var(--yellow);width:0;transition:width 1.3s cubic-bezier(.16,1,.3,1);}
+.dj-lvl-rate{font-family:var(--mono);font-size:9px;color:var(--yellow);text-align:right;letter-spacing:0.05em;}
+.freq-note{font-family:var(--mono);font-size:9px;color:rgba(240,235,224,0.22);line-height:1.8;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(240,235,224,0.08);}
+
+/* tarifa flexible callout */
+.tarifa-flex{margin-top:1.5rem;padding:1rem;border:1px solid rgba(238,201,58,0.2);background:rgba(238,201,58,0.05);}
+.tarifa-flex-title{font-family:var(--mono);font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--yellow);margin-bottom:0.5rem;}
+.tarifa-flex-body{font-family:var(--mono);font-size:9px;color:rgba(240,235,224,0.35);line-height:1.7;}
+
+.benefits{display:flex;flex-direction:column;}
+.benefit{padding:1.25rem 0;border-bottom:1px solid var(--paper3);display:flex;align-items:flex-start;gap:1.25rem;}
+.benefit:last-child{border-bottom:none;}
+.b-icon{width:32px;height:32px;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8px;color:var(--ink);flex-shrink:0;font-weight:700;}
+.b-title{font-size:1rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.15rem;}
+.b-desc{font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.7;}
+
+/* STREAM BAND */
+.stream-band{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid var(--ink);}
+.stream-l{padding:3rem 2.5rem;border-right:1.5px solid var(--ink);background:var(--blue);}
+.stream-r{padding:3rem 2.5rem;}
+.stream-title{font-size:clamp(2rem,3.5vw,3.5rem);font-weight:700;font-style:italic;line-height:0.95;letter-spacing:-0.04em;color:var(--yellow);margin-bottom:1.5rem;}
+.stream-body{font-family:var(--mono);font-size:9px;color:rgba(240,235,224,0.45);line-height:1.9;max-width:280px;}
+.stream-r-title{font-size:clamp(1.5rem,2.5vw,2.2rem);font-weight:700;font-style:italic;letter-spacing:-0.03em;line-height:1;margin-bottom:1.25rem;}
+.stream-items{display:flex;flex-direction:column;}
+.stream-item{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--paper3);}
+.stream-item:last-child{border-bottom:none;}
+.stream-item-name{font-size:0.95rem;font-weight:700;letter-spacing:-0.02em;}
+.stream-item-freq{font-family:var(--mono);font-size:9px;color:var(--muted);}
+.stream-item-freq strong{color:var(--red);}
+
+/* HOW */
+.how{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid var(--ink);}
+.how-l{padding:4rem 2.5rem;border-right:1.5px solid var(--ink);background:var(--orange);position:relative;overflow:hidden;}
+.how-l-title{font-size:clamp(3rem,5vw,5rem);font-weight:700;font-style:italic;line-height:0.9;letter-spacing:-0.04em;color:var(--paper);}
+.how-l-sub{font-family:var(--mono);font-size:9px;color:rgba(240,235,224,0.55);line-height:1.8;margin-top:1.5rem;max-width:220px;}
+.how-r{padding:0;}
+.step{display:flex;align-items:flex-start;gap:1.5rem;padding:1.75rem 2.5rem;border-bottom:1.5px solid var(--ink);transition:background 0.2s;}
+.step:last-child{border-bottom:none;}
+.step:hover{background:var(--paper2);}
+.step-n{font-family:var(--serif);font-size:2.5rem;font-weight:700;font-style:italic;color:var(--paper3);line-height:1;flex-shrink:0;width:48px;}
+.step-title{font-size:1.1rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.2rem;}
+.step-body{font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.8;}
+
+/* CTA */
+.cta{padding:7rem 2.5rem;text-align:center;border-bottom:1.5px solid var(--ink);position:relative;overflow:hidden;}
+.cta-h{font-size:clamp(3.5rem,7vw,7.5rem);font-weight:700;font-style:italic;letter-spacing:-0.05em;line-height:0.88;margin-bottom:3rem;}
+.cta-h em{font-style:normal;font-weight:300;color:var(--muted);}
+.cta-form{display:flex;max-width:360px;margin:0 auto 0.75rem;}
+.cta-form input{flex:1;background:var(--paper2);border:1.5px solid var(--ink);border-right:none;color:var(--ink);font-family:var(--mono);font-size:10px;padding:0.8rem 1rem;outline:none;}
+.cta-form input::placeholder{color:var(--muted);}
+.cta-form button{background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);font-family:var(--mono);font-size:9px;letter-spacing:0.15em;text-transform:uppercase;padding:0.8rem 1.1rem;cursor:pointer;white-space:nowrap;transition:all 0.2s;}
+.cta-form button:hover{background:var(--red);border-color:var(--red);}
+.cta-note{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:0.05em;}
+
+footer{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2.5rem;background:var(--ink);}
+.f-logo{font-family:var(--serif);font-size:1.3rem;font-weight:700;font-style:italic;color:var(--paper);letter-spacing:0.06em;}
+.f-copy{font-family:var(--mono);font-size:9px;color:rgba(240,235,224,0.25);letter-spacing:0.1em;}
+
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.fade{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fade.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <svg width="52" height="36" viewBox="0 0 52 36" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="52" height="36" fill="#0c0b09" stroke="#eec93a" stroke-width="1.2"/>
+      <line x1="12" y1="7" x2="12" y2="29" stroke="#f0ebe0" stroke-width="5" stroke-linecap="square"/>
+      <line x1="12" y1="7" x2="32" y2="7" stroke="#f0ebe0" stroke-width="5" stroke-linecap="square"/>
+      <line x1="12" y1="29" x2="32" y2="29" stroke="#f0ebe0" stroke-width="5" stroke-linecap="square"/>
+      <rect x="34" y="22" width="8" height="8" fill="#eec93a"/>
+    </svg>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#mundos">Perfiles</a></li>
+    <li><a href="#freq">Freq</a></li>
+    <li><a href="#stream">Stream</a></li>
+    <li><a href="#como">Cómo funciona</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('hero-inp').focus()">Acceso anticipado →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-l">
+    <svg class="art" viewBox="0 0 520 700" preserveAspectRatio="xMidYMid slice">
+      <rect width="520" height="700" fill="#0c0b09"/>
+      <circle cx="390" cy="210" r="115" fill="none" stroke="#eec93a" stroke-width="2"/>
+      <circle cx="390" cy="210" r="78" fill="none" stroke="rgba(238,201,58,0.25)" stroke-width="1"/>
+      <circle cx="390" cy="210" r="42" fill="none" stroke="rgba(238,201,58,0.15)" stroke-width="1"/>
+      <circle cx="390" cy="210" r="13" fill="#eec93a" opacity="0.6"/>
+      <circle cx="390" cy="210" r="4" fill="#0c0b09"/>
+      <line x1="472" y1="118" x2="416" y2="188" stroke="#eec93a" stroke-width="2.5"/>
+      <circle cx="474" cy="115" r="8" fill="none" stroke="#eec93a" stroke-width="2"/>
+      <polyline points="95,115 111,83 127,105 143,77 159,105 175,83 191,115" fill="none" stroke="rgba(240,235,224,0.18)" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="95" y1="115" x2="191" y2="115" stroke="rgba(240,235,224,0.18)" stroke-width="2.5"/>
+      <circle cx="115" cy="420" r="27" fill="none" stroke="#bf2d24" stroke-width="2.5"/>
+      <line x1="115" y1="391" x2="115" y2="373" stroke="#bf2d24" stroke-width="2"/>
+      <line x1="139" y1="403" x2="153" y2="394" stroke="#bf2d24" stroke-width="2"/>
+      <line x1="91" y1="403" x2="77" y2="394" stroke="#bf2d24" stroke-width="2"/>
+      <line x1="115" y1="447" x2="115" y2="518" stroke="#bf2d24" stroke-width="2.5"/>
+      <line x1="115" y1="470" x2="70" y2="444" stroke="#bf2d24" stroke-width="2.5"/>
+      <line x1="115" y1="470" x2="160" y2="444" stroke="#bf2d24" stroke-width="2.5"/>
+      <circle cx="65" cy="441" r="7" fill="#bf2d24"/>
+      <circle cx="165" cy="441" r="7" fill="#bf2d24"/>
+      <line x1="115" y1="518" x2="90" y2="568" stroke="#bf2d24" stroke-width="2.5"/>
+      <line x1="115" y1="518" x2="140" y2="568" stroke="#bf2d24" stroke-width="2.5"/>
+      <text x="255" y="575" font-size="9" fill="rgba(240,235,224,0.1)" font-family="monospace" letter-spacing="4">CUE // FREQ // SIGNAL</text>
+      <rect x="215" y="475" width="48" height="48" fill="none" stroke="rgba(240,235,224,0.08)" stroke-width="2" transform="rotate(-10,239,499)"/>
+    </svg>
+    <p class="hero-tag" style="position:relative;z-index:2;">Santiago, CL — Beta 2025</p>
+
+    <!-- CUE wordmark geométrico — misma lógica del ícono -->
+    <div style="position:relative;z-index:2;">
+      <svg width="100%" viewBox="0 0 380 130" xmlns="http://www.w3.org/2000/svg" style="display:block;max-width:420px;">
+        <!-- C -->
+        <line x1="8"  y1="8"   x2="8"   y2="122" stroke="#f0ebe0" stroke-width="18" stroke-linecap="square"/>
+        <line x1="8"  y1="8"   x2="98"  y2="8"   stroke="#f0ebe0" stroke-width="18" stroke-linecap="square"/>
+        <line x1="8"  y1="122" x2="98"  y2="122" stroke="#f0ebe0" stroke-width="18" stroke-linecap="square"/>
+        <!-- U -->
+        <line x1="122" y1="8"  x2="122" y2="122" stroke="#f0ebe0" stroke-width="18" stroke-linecap="square"/>
+        <line x1="212" y1="8"  x2="212" y2="122" stroke="#f0ebe0" stroke-width="18" stroke-linecap="square"/>
+        <line x1="122" y1="122" x2="212" y2="122" stroke="#f0ebe0" stroke-width="18" stroke-linecap="square"/>
+        <!-- E -->
+        <line x1="236" y1="8"  x2="236" y2="122" stroke="#f0ebe0" stroke-width="18" stroke-linecap="square"/>
+        <line x1="236" y1="8"  x2="326" y2="8"   stroke="#f0ebe0" stroke-width="18" stroke-linecap="square"/>
+        <line x1="236" y1="65" x2="310" y2="65"  stroke="#f0ebe0" stroke-width="18" stroke-linecap="square"/>
+        <line x1="236" y1="122" x2="326" y2="122" stroke="#f0ebe0" stroke-width="18" stroke-linecap="square"/>
+        <!-- punto amarillo — cue point -->
+        <rect x="338" y="92" width="34" height="34" fill="#eec93a"/>
+      </svg>
+    </div>
+    
+  </div>
+
+  <div class="hero-r">
+    <div>
+      <h2 class="hero-pitch">¿Quién eres<br>en la escena?</h2>
+      <p class="roles-label">Elige uno o más roles — son permanentes</p>
+      <div class="roles-grid">
+        <div class="role-card active" data-role="sel" onclick="toggleRole(this)">
+          <div class="role-check"><div class="role-check-dot"></div></div>
+          <div class="role-card-name">Selector</div>
+        </div>
+        <div class="role-card" data-role="dj" onclick="toggleRole(this)">
+          <div class="role-check"><div class="role-check-dot"></div></div>
+          <div class="role-card-name">DJ</div>
+        </div>
+        <div class="role-card" data-role="prod" onclick="toggleRole(this)">
+          <div class="role-check"><div class="role-check-dot"></div></div>
+          <div class="role-card-name">Productor</div>
+        </div>
+      </div>
+
+      <div class="role-detail">
+        <div class="role-detail-text active" id="detail-sel">Contrata DJs y Productores. Asiste a eventos. Califica. Tu Freq como Selector hace que tu opinión pese más — y te da acceso a beneficios exclusivos de la comunidad.</div>
+        <div class="role-detail-text" id="detail-dj">Pon tu tarifa base. Cada evento, clase o stream sube tu Freq. Más Freq = mayor tramo tarifario habilitado. Ajusta tu precio según la demanda.</div>
+        <div class="role-detail-text" id="detail-prod">Da clases de producción de música electrónica. Cada sesión acumula Freq. Tu nivel se refleja en visibilidad y tarifa dentro de la plataforma.</div>
+      </div>
+      <p class="multi-hint">Puedes activar más de un rol. Tu Freq se acumula por separado en cada uno.</p>
+    </div>
+
+    <div class="hero-form">
+      <p class="form-label">Acceso anticipado</p>
+      <div class="form-row">
+        <input type="email" id="hero-inp" placeholder="tu@email.com"/>
+        <button onclick="doJoin('hero-inp')">Entrar →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<!-- Ticker 1 — Géneros -->
+<div class="ticker" style="background:var(--ink);border-top:1.5px solid var(--ink);">
+  <div class="ticker-t">
+    <span class="t-item" style="color:rgba(240,235,224,0.5)">Techno</span><span class="t-item" style="color:rgba(240,235,224,0.5)">House</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Minimal</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Drum &amp; Bass</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Liquid DnB</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Ambient</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Trance</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Deep House</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Melodic Techno</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Industrial</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Breakbeat</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Electro</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Techno</span><span class="t-item" style="color:rgba(240,235,224,0.5)">House</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Minimal</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Drum &amp; Bass</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Liquid DnB</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Ambient</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Trance</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Deep House</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Melodic Techno</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Industrial</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Breakbeat</span><span class="t-item" style="color:rgba(240,235,224,0.5)">Electro</span>
+  </div>
+</div>
+<!-- Ticker 2 — Acciones -->
+<div class="ticker" style="animation-direction:reverse;">
+  <div class="ticker-t" style="animation-direction:reverse;">
+    <span class="t-item">Bookea</span><span class="t-item">Clases de DJ</span><span class="t-item">Clases de Producción</span><span class="t-item">Live Stream</span><span class="t-item">Acumula Freq</span><span class="t-item">Divide el costo</span><span class="t-item">Bookea</span><span class="t-item">Clases de DJ</span><span class="t-item">Clases de Producción</span><span class="t-item">Live Stream</span><span class="t-item">Acumula Freq</span><span class="t-item">Divide el costo</span>
+  </div>
+</div>
+<!-- PDF Download — prominent -->
+<div style="background:var(--yellow);border-bottom:1.5px solid var(--ink);display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem;padding:2.5rem 2.5rem;">
+  <div>
+    <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(12,11,9,0.45);margin-bottom:0.6rem;">/ Manifiesto Cue.</div>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:700;font-style:italic;letter-spacing:-0.02em;line-height:1;color:var(--ink);">Entiende el sistema completo.<br>Descarga el documento.</p>
+  </div>
+  <a href="cue-manifesto.pdf" download style="font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--yellow);background:var(--ink);border:none;padding:1.1rem 2rem;text-decoration:none;cursor:pointer;white-space:nowrap;display:inline-block;">Descargar PDF →</a>
+</div>
+
+<!-- WELCOME STATEMENT -->
+<div style="border-bottom:1.5px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;">
+  <div style="padding:3rem 2.5rem;border-right:1.5px solid var(--ink);position:relative;overflow:hidden;">
+    <!-- decorative crown basquiat -->
+    <svg style="position:absolute;bottom:1.5rem;right:2rem;opacity:0.06" width="80" height="40" viewBox="0 0 80 40">
+      <polyline points="0,40 10,15 20,28 30,5 40,28 50,15 60,28 70,5 80,28" fill="none" stroke="#0c0b09" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="0" y1="40" x2="80" y2="40" stroke="#0c0b09" stroke-width="2.5"/>
+    </svg>
+    <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem;">/ ES</div>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:700;font-style:italic;line-height:1.1;letter-spacing:-0.02em;color:var(--ink);">Bienvenidos, nerds<br>amantes de la<br>música electrónica real.</p>
+  </div>
+  <div style="padding:3rem 2.5rem;background:var(--ink);position:relative;overflow:hidden;">
+    <svg style="position:absolute;bottom:1.5rem;right:2rem;opacity:0.08" width="80" height="40" viewBox="0 0 80 40">
+      <polyline points="0,40 10,15 20,28 30,5 40,28 50,15 60,28 70,5 80,28" fill="none" stroke="#f0ebe0" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="0" y1="40" x2="80" y2="40" stroke="#f0ebe0" stroke-width="2.5"/>
+    </svg>
+    <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(240,235,224,0.3);margin-bottom:1.25rem;">/ EN</div>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:700;font-style:italic;line-height:1.1;letter-spacing:-0.02em;color:var(--yellow);">Welcome, nerds<br>and lovers of<br>real electronic music.</p>
+  </div>
+</div>
+
+<!-- TRES PERFILES -->
+<section class="worlds fade" id="mundos">
+  <div class="worlds-header">
+    <h2 class="worlds-title">Tres perfiles.<br>Un ecosistema.</h2>
+    <p class="worlds-sub">DJ, Productor y Selector conviven en Cue con identidad y servicios propios. Un usuario puede ser los tres.</p>
+  </div>
+  <div class="worlds-grid">
+    <div class="world world-dj">
+      <div class="world-tag">/ DJ</div>
+      <div class="world-name">El set.</div>
+      <div class="world-services">
+        <div class="ws"><div class="ws-inner"><div class="ws-name">Bookea</div><span class="ws-tag">Evento · Live · Online</span></div></div>
+        <div class="ws"><div class="ws-inner"><div class="ws-name">Clases de DJ</div><span class="ws-tag">Individual · Grupal</span></div></div>
+        <div class="ws"><div class="ws-inner"><div class="ws-name">Transmite en vivo</div><span class="ws-tag">Stream · Freq reducida</span></div></div>
+      </div>
+    </div>
+    <div class="world world-prod">
+      <div class="world-tag">/ Productor</div>
+      <div class="world-name">El track.</div>
+      <div class="world-services">
+        <div class="ws"><div class="ws-inner"><div class="ws-name">Clases de producción</div><span class="ws-tag">Electrónica</span></div></div>
+        <div class="ws"><div class="ws-inner"><div class="ws-name">Individual o grupal</div><span class="ws-tag">On-demand · Programada</span></div></div>
+        <div class="ws"><div class="ws-inner"><div class="ws-name">Transmite en vivo</div><span class="ws-tag">Stream · Freq reducida</span></div></div>
+      </div>
+    </div>
+    <div class="world world-sel">
+      <div class="world-tag">/ Selector</div>
+      <div class="world-name">El gusto.</div>
+      <div class="world-services">
+        <div class="ws"><div class="ws-inner"><div class="ws-name">Contrata artistas</div><span class="ws-tag">DJ · Productor</span></div></div>
+        <div class="ws"><div class="ws-inner"><div class="ws-name">Divide el costo</div><span class="ws-tag">Link de pago grupal</span></div></div>
+        <div class="ws"><div class="ws-inner"><div class="ws-name">Curates la escena</div><span class="ws-tag">Puntúa · Acumula Freq</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FREQ -->
+<!-- SECCIÓN FREQ — DJs Y PRODUCTORES -->
+<section class="fade" id="freq" style="border-bottom:1.5px solid var(--ink);">
+  <div style="display:grid;grid-template-columns:1fr 1fr;">
+
+    <!-- LEFT — tramos -->
+    <div style="background:var(--ink);border-right:1.5px solid var(--ink);">
+      <div style="padding:2.5rem 2.5rem 2rem;border-bottom:1px solid rgba(240,235,224,0.08);">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--yellow);margin-bottom:0.75rem;">/ DJs y Productores</div>
+        <h2 style="font-size:clamp(2rem,3vw,3rem);font-weight:700;font-style:italic;letter-spacing:-0.04em;line-height:0.95;color:var(--paper);">Más actividad.<br>Mayor ingreso.</h2>
+      </div>
+      <div style="padding:2rem 2.5rem;">
+        <!-- tramo 1 -->
+        <div class="dj-lvl"><div class="dj-lvl-name" style="color:rgba(240,235,224,0.3);">Tramo 1</div><div class="dj-lvl-bar"><div class="dj-lvl-fill" data-w="17%"></div></div><div class="dj-lvl-rate">Tarifa base</div></div>
+        <div class="dj-lvl"><div class="dj-lvl-name" style="color:rgba(240,235,224,0.3);">Tramo 2</div><div class="dj-lvl-bar"><div class="dj-lvl-fill" data-w="33%"></div></div><div class="dj-lvl-rate">↑ tarifa</div></div>
+        <div class="dj-lvl"><div class="dj-lvl-name" style="color:rgba(240,235,224,0.3);">Tramo 3</div><div class="dj-lvl-bar"><div class="dj-lvl-fill" data-w="50%"></div></div><div class="dj-lvl-rate">↑ tarifa</div></div>
+        <div class="dj-lvl"><div class="dj-lvl-name" style="color:rgba(240,235,224,0.3);">Tramo 4</div><div class="dj-lvl-bar"><div class="dj-lvl-fill" data-w="67%"></div></div><div class="dj-lvl-rate">↑ tarifa</div></div>
+        <div class="dj-lvl"><div class="dj-lvl-name" style="color:rgba(240,235,224,0.3);">Tramo 5</div><div class="dj-lvl-bar"><div class="dj-lvl-fill" data-w="83%"></div></div><div class="dj-lvl-rate">↑ tarifa</div></div>
+        <div class="dj-lvl" style="border-bottom:none;"><div class="dj-lvl-name" style="color:var(--yellow);">Tramo 6</div><div class="dj-lvl-bar"><div class="dj-lvl-fill" data-w="100%"></div></div><div class="dj-lvl-rate" style="color:var(--yellow);">Tarifa libre</div></div>
+      </div>
+      <!-- tarifa flexible -->
+      <div style="margin:0 2.5rem 2.5rem;padding:1.25rem;border:1px solid rgba(238,201,58,0.2);">
+        <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--yellow);margin-bottom:0.5rem;">/ Ajuste dinámico de tarifa</div>
+        <div style="font-family:var(--mono);font-size:9px;color:rgba(240,235,224,0.4);line-height:1.7;">Tu tarifa se ajusta en tiempo real según la demanda del mercado. Sube cuando hay más solicitudes, y te posiciona estratégicamente cuando el momento lo requiere. Tu tramo siempre visible.</div>
+      </div>
+    </div>
+
+    <!-- RIGHT — beneficios DJ -->
+    <div style="padding:2.5rem;background:var(--paper2);">
+      <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--red);margin-bottom:0.75rem;">/ Lo que ganas al subir</div>
+      <h3 style="font-size:clamp(1.5rem,2.5vw,2.2rem);font-weight:700;font-style:italic;letter-spacing:-0.03em;line-height:1;margin-bottom:2rem;">Más tramo.<br>Más visibilidad.<br>Más ingresos.</h3>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div style="padding:1rem 0;border-bottom:1px solid var(--paper3);display:flex;gap:1rem;align-items:flex-start;">
+          <div style="font-family:var(--mono);font-size:8px;color:var(--red);font-weight:700;flex-shrink:0;width:20px;">→</div>
+          <div><div style="font-size:0.95rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.2rem;">Tu tarifa crece con tu historia</div><div style="font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.7;">Cada evento y clase suman Freq. A más Freq, mayor tarifa habilitada.</div></div>
+        </div>
+        <div style="padding:1rem 0;border-bottom:1px solid var(--paper3);display:flex;gap:1rem;align-items:flex-start;">
+          <div style="font-family:var(--mono);font-size:8px;color:var(--red);font-weight:700;flex-shrink:0;width:20px;">→</div>
+          <div><div style="font-size:0.95rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.2rem;">Más visible en la plataforma</div><div style="font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.7;">Los tramos más altos aparecen primero en búsquedas y recomendaciones.</div></div>
+        </div>
+        <div style="padding:1rem 0;border-bottom:1px solid var(--paper3);display:flex;gap:1rem;align-items:flex-start;">
+          <div style="font-family:var(--mono);font-size:8px;color:var(--red);font-weight:700;flex-shrink:0;width:20px;">→</div>
+          <div><div style="font-size:0.95rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.2rem;">Acceso a bookings premium</div><div style="font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.7;">Eventos y clientes de mayor nivel solo están disponibles desde ciertos tramos.</div></div>
+        </div>
+        <div style="padding:1rem 0;border-bottom:1px solid var(--paper3);display:flex;gap:1rem;align-items:flex-start;">
+          <div style="font-family:var(--mono);font-size:8px;color:var(--red);font-weight:700;flex-shrink:0;width:20px;">→</div>
+          <div><div style="font-size:0.95rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.2rem;">Artista destacado en Cue</div><div style="font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.7;">Los tramos superiores tienen página de artista featured dentro de la plataforma.</div></div>
+        </div>
+        <div style="padding:1rem 0;display:flex;gap:1rem;align-items:flex-start;">
+          <div style="font-family:var(--mono);font-size:8px;color:var(--red);font-weight:700;flex-shrink:0;width:20px;">→</div>
+          <div><div style="font-size:0.95rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.2rem;">Tramo 6 — tarifa libre</div><div style="font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.7;">El techo lo pones tú. Sin límite de tarifa, máxima visibilidad, prioridad total.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN FREQ — SELECTORES -->
+<section class="fade" style="border-bottom:1.5px solid var(--ink);">
+  <div style="display:grid;grid-template-columns:1fr 1fr;">
+
+    <!-- LEFT — beneficios selector -->
+    <div style="padding:2.5rem;background:var(--paper);">
+      <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--blue);margin-bottom:0.75rem;">/ Lo que ganas al subir</div>
+      <h3 style="font-size:clamp(1.5rem,2.5vw,2.2rem);font-weight:700;font-style:italic;letter-spacing:-0.03em;line-height:1;margin-bottom:2rem;">Más tramo.<br>Más acceso.<br>Más influencia.</h3>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div style="padding:1rem 0;border-bottom:1px solid var(--paper3);display:flex;gap:1rem;align-items:flex-start;">
+          <div style="font-family:var(--mono);font-size:8px;color:var(--blue);font-weight:700;flex-shrink:0;width:20px;">→</div>
+          <div><div style="font-size:0.95rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.2rem;">Freq se convierte en dinero</div><div style="font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.7;">Tus puntos se convierten en crédito real para contratar servicios dentro de Cue.</div></div>
+        </div>
+        <div style="padding:1rem 0;border-bottom:1px solid var(--paper3);display:flex;gap:1rem;align-items:flex-start;">
+          <div style="font-family:var(--mono);font-size:8px;color:var(--blue);font-weight:700;flex-shrink:0;width:20px;">→</div>
+          <div><div style="font-size:0.95rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.2rem;">Acceso anticipado a artistas</div><div style="font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.7;">Reserva primero a los DJs y Productores que suben de tramo antes que nadie.</div></div>
+        </div>
+        <div style="padding:1rem 0;border-bottom:1px solid var(--paper3);display:flex;gap:1rem;align-items:flex-start;">
+          <div style="font-family:var(--mono);font-size:8px;color:var(--blue);font-weight:700;flex-shrink:0;width:20px;">→</div>
+          <div><div style="font-size:0.95rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.2rem;">Invitaciones a eventos Cue</div><div style="font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.7;">Fiestas y experiencias organizadas por la plataforma. Acceso exclusivo por tramo.</div></div>
+        </div>
+        <div style="padding:1rem 0;border-bottom:1px solid var(--paper3);display:flex;gap:1rem;align-items:flex-start;">
+          <div style="font-family:var(--mono);font-size:8px;color:var(--blue);font-weight:700;flex-shrink:0;width:20px;">→</div>
+          <div><div style="font-size:0.95rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.2rem;">Descuentos crecientes</div><div style="font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.7;">A mayor tramo, mayores descuentos en contrataciones y clases dentro de Cue.</div></div>
+        </div>
+        <div style="padding:1rem 0;display:flex;gap:1rem;align-items:flex-start;">
+          <div style="font-family:var(--mono);font-size:8px;color:var(--blue);font-weight:700;flex-shrink:0;width:20px;">→</div>
+          <div><div style="font-size:0.95rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.2rem;">Tu opinión define el ecosistema</div><div style="font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.7;">A mayor Freq, mayor es el peso de tu puntuación sobre el nivel de los artistas.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT — tramos selector -->
+    <div style="background:var(--blue);border-left:1.5px solid var(--ink);">
+      <div style="padding:2.5rem 2.5rem 2rem;border-bottom:1px solid rgba(240,235,224,0.08);">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(240,235,224,0.4);margin-bottom:0.75rem;">/ Selectores</div>
+        <h2 style="font-size:clamp(2rem,3vw,3rem);font-weight:700;font-style:italic;letter-spacing:-0.04em;line-height:0.95;color:var(--yellow);">Más actividad.<br>Más beneficios.</h2>
+      </div>
+      <div style="padding:2rem 2.5rem;">
+        <div class="dj-lvl"><div class="dj-lvl-name" style="color:rgba(240,235,224,0.3);">Tramo 1</div><div class="dj-lvl-bar"><div class="dj-lvl-fill" data-w="17%"></div></div><div class="dj-lvl-rate">Acceso base</div></div>
+        <div class="dj-lvl"><div class="dj-lvl-name" style="color:rgba(240,235,224,0.3);">Tramo 2</div><div class="dj-lvl-bar"><div class="dj-lvl-fill" data-w="33%"></div></div><div class="dj-lvl-rate">↑ beneficios</div></div>
+        <div class="dj-lvl"><div class="dj-lvl-name" style="color:rgba(240,235,224,0.3);">Tramo 3</div><div class="dj-lvl-bar"><div class="dj-lvl-fill" data-w="50%"></div></div><div class="dj-lvl-rate">↑ beneficios</div></div>
+        <div class="dj-lvl"><div class="dj-lvl-name" style="color:rgba(240,235,224,0.3);">Tramo 4</div><div class="dj-lvl-bar"><div class="dj-lvl-fill" data-w="67%"></div></div><div class="dj-lvl-rate">↑ beneficios</div></div>
+        <div class="dj-lvl"><div class="dj-lvl-name" style="color:rgba(240,235,224,0.3);">Tramo 5</div><div class="dj-lvl-bar"><div class="dj-lvl-fill" data-w="83%"></div></div><div class="dj-lvl-rate">↑ beneficios</div></div>
+        <div class="dj-lvl" style="border-bottom:none;"><div class="dj-lvl-name" style="color:var(--yellow);">Tramo 6</div><div class="dj-lvl-bar"><div class="dj-lvl-fill" data-w="100%"></div></div><div class="dj-lvl-rate" style="color:var(--yellow);">Acceso total</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STREAM -->
+<section class="stream-band fade" id="stream">
+  <div class="stream-l">
+    <h2 class="stream-title">La escena<br>no para.</h2>
+    <p class="stream-body">Los DJs y Productores transmiten en vivo desde Cue. La audiencia digital también acumula Freq — sin estar en el lugar.</p>
+  </div>
+  <div class="stream-r">
+    <h3 class="stream-r-title">Freq por actividad</h3>
+    <div class="stream-items">
+      <div class="stream-item">
+        <div class="stream-item-name">Set en vivo presencial</div>
+        <div class="stream-item-freq"><strong>10 Freq</strong> — máximo</div>
+      </div>
+      <div class="stream-item">
+        <div class="stream-item-name">Clase presencial o online</div>
+        <div class="stream-item-freq"><strong>8 Freq</strong></div>
+      </div>
+      <div class="stream-item">
+        <div class="stream-item-name">Stream en vivo desde Cue</div>
+        <div class="stream-item-freq"><strong>4 Freq</strong> — segmento digital</div>
+      </div>
+      <div class="stream-item">
+        <div class="stream-item-name">Asistir a un stream como Selector</div>
+        <div class="stream-item-freq"><strong>2 Freq</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO -->
+<section class="fade" id="como" style="border-bottom:1.5px solid var(--ink);">
+  <div style="padding:2.5rem 2.5rem 2rem;border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;justify-content:space-between;">
+    <h2 style="font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;font-style:italic;letter-spacing:-0.03em;">Cómo funciona.</h2>
+    <span style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:0.1em;">04 pasos</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);">
+    <div style="padding:2.5rem 2rem;border-right:1.5px solid var(--ink);position:relative;">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:0.1em;margin-bottom:3rem;">01</div>
+      <div style="font-size:1.4rem;font-weight:700;letter-spacing:-0.02em;line-height:1.1;margin-bottom:0.75rem;">Crea tu perfil</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.8;">Elige tus roles y tus 3 géneros. La plataforma se adapta desde el día uno.</div>
+    </div>
+    <div style="padding:2.5rem 2rem;border-right:1.5px solid var(--ink);background:var(--ink);">
+      <div style="font-family:var(--mono);font-size:9px;color:rgba(240,235,224,0.3);letter-spacing:0.1em;margin-bottom:3rem;">02</div>
+      <div style="font-size:1.4rem;font-weight:700;letter-spacing:-0.02em;line-height:1.1;margin-bottom:0.75rem;color:var(--yellow);">Bookea o publica</div>
+      <div style="font-family:var(--mono);font-size:9px;color:rgba(240,235,224,0.4);line-height:1.8;">Encuentra el artista perfecto o publica tu disponibilidad.</div>
+    </div>
+    <div style="padding:2.5rem 2rem;border-right:1.5px solid var(--ink);">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:0.1em;margin-bottom:3rem;">03</div>
+      <div style="font-size:1.4rem;font-weight:700;letter-spacing:-0.02em;line-height:1.1;margin-bottom:0.75rem;">Divide y paga</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1.8;">Un link — cada asistente paga su parte.</div>
+    </div>
+    <div style="padding:2.5rem 2rem;background:var(--red);">
+      <div style="font-family:var(--mono);font-size:9px;color:rgba(240,235,224,0.3);letter-spacing:0.1em;margin-bottom:3rem;">04</div>
+      <div style="font-size:1.4rem;font-weight:700;letter-spacing:-0.02em;line-height:1.1;margin-bottom:0.75rem;color:var(--paper);">Califica y acumula Freq</div>
+      <div style="font-family:var(--mono);font-size:9px;color:rgba(240,235,224,0.5);line-height:1.8;">Ambos lados crecen. El artista sube de tramo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta fade">
+  <h2 class="cta-h">¿Estás<br><em>adentro?</em></h2>
+  <div class="cta-form">
+    <input type="email" id="cta-inp" placeholder="tu@email.com"/>
+    <button onclick="doJoin('cta-inp')">Quiero acceso →</button>
+  </div>
+  <p class="cta-note">Solo avisamos cuando estemos listos.</p>
+</section>
+
+<footer>
+  <div class="f-logo">
+    <svg width="52" height="36" viewBox="0 0 52 36" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="52" height="36" fill="#0c0b09" stroke="#eec93a" stroke-width="1.2"/>
+      <line x1="12" y1="7" x2="12" y2="29" stroke="#f0ebe0" stroke-width="5" stroke-linecap="square"/>
+      <line x1="12" y1="7" x2="32" y2="7" stroke="#f0ebe0" stroke-width="5" stroke-linecap="square"/>
+      <line x1="12" y1="29" x2="32" y2="29" stroke="#f0ebe0" stroke-width="5" stroke-linecap="square"/>
+      <rect x="34" y="22" width="8" height="8" fill="#eec93a"/>
+    </svg>
+  </div>
+  <div class="f-copy">© 2025 · Santiago, Chile</div>
+</footer>
+
+<script>
+function toggleRole(card){
+  card.classList.toggle('active');
+  updateDetail();
+}
+
+function updateDetail(){
+  document.querySelectorAll('.role-detail-text').forEach(t=>t.classList.remove('active'));
+  const active=document.querySelectorAll('.role-card.active');
+  if(active.length===0){
+    document.getElementById('detail-sel').classList.add('active');
+    return;
+  }
+  const last=active[active.length-1];
+  const role=last.getAttribute('data-role');
+  const el=document.getElementById('detail-'+role);
+  if(el)el.classList.add('active');
+}
+
+function doJoin(id){
+  const inp=document.getElementById(id);
+  if(!inp.value||!inp.value.includes('@')){inp.style.outline='2px solid #bf2d24';setTimeout(()=>{inp.style.outline='';},1500);return;}
+  inp.value='';inp.placeholder='Listo — te avisamos.';
+}
+
+const fades=document.querySelectorAll('.fade');
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.08});
+fades.forEach(el=>io.observe(el));
+
+const fills=document.querySelectorAll('.dj-lvl-fill');
+const io2=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){fills.forEach(f=>{f.style.width=f.getAttribute('data-w');});io2.disconnect();}});},{threshold:0.2});
+const freqSec=document.querySelector('.freq-section');
+if(freqSec)io2.observe(freqSec);
+</script>
+</body>
+</html>
