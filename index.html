@@ -265,7 +265,13 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:1.2
         <rect x="338" y="92" width="34" height="34" fill="#eec93a"/>
       </svg>
     </div>
-    
+
+    <!-- Welcome bajo el logo -->
+    <div style="position:relative;z-index:2;margin-top:1.5rem;">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,1.8vw,1.5rem);font-weight:700;font-style:italic;line-height:1.2;letter-spacing:-0.01em;color:rgba(240,235,224,0.85);">Bienvenidos, nerds<br>amantes de la<br>música electrónica real.</p>
+      <p style="font-family:'Space Mono',monospace;font-size:9px;color:rgba(240,235,224,0.28);letter-spacing:0.12em;margin-top:0.6rem;">Welcome, nerds and lovers of real electronic music.</p>
+    </div>
+
   </div>
 
   <div class="hero-r">
@@ -276,6 +282,7 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:1.2
         <div class="role-card active" data-role="sel" onclick="toggleRole(this)">
           <div class="role-check"><div class="role-check-dot"></div></div>
           <div class="role-card-name">Selector</div>
+          <div class="role-card-desc" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:10px;margin-top:0.2rem;">¡Sí, tú!</div>
         </div>
         <div class="role-card" data-role="dj" onclick="toggleRole(this)">
           <div class="role-check"><div class="role-check-dot"></div></div>
@@ -287,12 +294,15 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:1.2
         </div>
       </div>
 
+      <p class="multi-hint">Puedes activar más de un rol. Tu Freq se acumula por separado en cada uno.</p>
+
       <div class="role-detail">
         <div class="role-detail-text active" id="detail-sel">Contrata DJs y Productores. Asiste a eventos. Califica. Tu Freq como Selector hace que tu opinión pese más — y te da acceso a beneficios exclusivos de la comunidad.</div>
         <div class="role-detail-text" id="detail-dj">Pon tu tarifa base. Cada evento, clase o stream sube tu Freq. Más Freq = mayor tramo tarifario habilitado. Ajusta tu precio según la demanda.</div>
         <div class="role-detail-text" id="detail-prod">Da clases de producción de música electrónica. Cada sesión acumula Freq. Tu nivel se refleja en visibilidad y tarifa dentro de la plataforma.</div>
       </div>
-      <p class="multi-hint">Puedes activar más de un rol. Tu Freq se acumula por separado en cada uno.</p>
+
+      <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(0.95rem,1.4vw,1.15rem);font-style:italic;font-weight:600;line-height:1.6;letter-spacing:-0.01em;color:var(--ink);padding-top:1.25rem;border-top:1px solid var(--paper3);margin-top:1rem;">Cue nace de noches largas, sets que nadie grabó y amor genuino por la música electrónica. Un espacio donde el artista cobra lo que merece por su trabajo — y donde el que escucha tiene voz real para levantar el talento que vale la pena.</p>
     </div>
 
     <div class="hero-form">
@@ -327,26 +337,6 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:1.2
   <a href="cue-manifesto.pdf" download style="font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--yellow);background:var(--ink);border:none;padding:1.1rem 2rem;text-decoration:none;cursor:pointer;white-space:nowrap;display:inline-block;">Descargar PDF →</a>
 </div>
 
-<!-- WELCOME STATEMENT -->
-<div style="border-bottom:1.5px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;">
-  <div style="padding:3rem 2.5rem;border-right:1.5px solid var(--ink);position:relative;overflow:hidden;">
-    <!-- decorative crown basquiat -->
-    <svg style="position:absolute;bottom:1.5rem;right:2rem;opacity:0.06" width="80" height="40" viewBox="0 0 80 40">
-      <polyline points="0,40 10,15 20,28 30,5 40,28 50,15 60,28 70,5 80,28" fill="none" stroke="#0c0b09" stroke-width="2.5" stroke-linejoin="round"/>
-      <line x1="0" y1="40" x2="80" y2="40" stroke="#0c0b09" stroke-width="2.5"/>
-    </svg>
-    <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem;">/ ES</div>
-    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:700;font-style:italic;line-height:1.1;letter-spacing:-0.02em;color:var(--ink);">Bienvenidos, nerds<br>amantes de la<br>música electrónica real.</p>
-  </div>
-  <div style="padding:3rem 2.5rem;background:var(--ink);position:relative;overflow:hidden;">
-    <svg style="position:absolute;bottom:1.5rem;right:2rem;opacity:0.08" width="80" height="40" viewBox="0 0 80 40">
-      <polyline points="0,40 10,15 20,28 30,5 40,28 50,15 60,28 70,5 80,28" fill="none" stroke="#f0ebe0" stroke-width="2.5" stroke-linejoin="round"/>
-      <line x1="0" y1="40" x2="80" y2="40" stroke="#f0ebe0" stroke-width="2.5"/>
-    </svg>
-    <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(240,235,224,0.3);margin-bottom:1.25rem;">/ EN</div>
-    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:700;font-style:italic;line-height:1.1;letter-spacing:-0.02em;color:var(--yellow);">Welcome, nerds<br>and lovers of<br>real electronic music.</p>
-  </div>
-</div>
 
 <!-- TRES PERFILES -->
 <section class="worlds fade" id="mundos">
